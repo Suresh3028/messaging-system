@@ -67,3 +67,6 @@ def queue_log_task():
     # This line queues the task to Celery
     task = log_time_task_async.delay()
     return {"message": "Log task queued!", "task_id": task.id}
+@app.get("/")
+def read_root():
+    return {"Hello": "World"}
